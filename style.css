@@ -1,0 +1,1410 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:500,600,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rancho&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    
+    
+}
+
+html,
+body {
+    overflow-x: hidden;
+    /* To prevent Horizontal scroll */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* To scrolling animation */
+}
+
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5em 1rem;
+    display: flex;
+    /* To get elements in row */
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10000;
+    /* Header shld be above everything */
+    background: transparent;
+}
+
+#header .logo {
+    color: #002431;
+    font-weight: 800;
+    font-family: 'Josefin Sans', sans-serif;
+    text-shadow: 0 0 30px rgb(17, 232, 240);
+    font-size: 1.8em;
+    text-decoration: none;
+    border-radius:30px;
+    background:rgba(255, 255, 255, 0.5);
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    padding:0.7rem 2rem;
+    z-index: 10001;
+}
+ /* Hamburger menu styling */
+        .menu-toggle {
+            display: block;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #002431;
+            color: white !important;
+            z-index: 10001;
+            transition: transform 0.3s ease;
+            background: rgba(255,255,255,0.3) ;
+            border:5px solid rgba(255,255,255,0.9);
+           
+            padding:0.4rem 2.5rem;
+            border-radius: 30px;
+            
+        }
+
+        .menu-toggle.active {
+            transform: rotate(90deg);
+            color: #004660;
+        }
+
+ /* Mobile navigation styles */
+        #header ul {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 50%;
+            height: 100vh;
+            background: rgba(0, 36, 49, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s ease;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+        }
+
+        #header ul.active {
+            right: 0;
+        }
+
+        #header ul li {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        #header ul li a {
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.4rem;
+            font-variant: small-caps;
+            color: white;
+            border-radius: 30px;
+            transition: 0.3s;
+            display: block;
+            text-align: center;
+        }
+
+        #header ul li a:hover,
+        #header ul li a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #39f3da;
+            border-radius: 30px;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Overlay when menu is open */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Close button styling */
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            display: none;
+        }
+/* The Section Body... Set it to max size of screen */
+section {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #b8e5f3;
+}
+
+/* To blend section color with water color */
+section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to top, #25b1db, transparent);
+    
+    z-index: 10;
+}
+
+/* Make all images absolute and cover whole screen */
+section img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    pointer-events: none;
+}
+
+.small-image{
+width:10%;
+height:auto;
+position:absolute;
+bottom:0;
+left:-8%;
+}
+
+
+section #text {
+    position: absolute;
+    color: #004660;
+    font-size: clamp(4.25rem, 9vw, 6.25rem);
+    text-align: center;
+    line-height: 0.55em;
+    font-family: 'Rancho', cursive;
+    transform: translateY(-50%);
+    top: 48%;
+    
+}
+
+/* ===== Sea-Themed Role Animation (exact original color + animation) ===== */
+:root{
+  --font-size:2.25rem;
+  --primary: #0c335f;   /* ocean cyan */
+  --accent: #082747;    /* deep sea blue */
+  --glow: 0 0 12px rgba(0,234,255,0.35), 0 0 30px rgba(0,119,255,0.12);
+  --cycle: 5.2s;
+  --letter-stagger: 0.045s;
+}
+
+.role-wrap {
+  display: inline-block;
+  perspective: 800px;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+.role {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  height: calc(var(--font-size) * 1.2);
+  overflow: visible;
+}
+
+/* Base text style */
+.role .word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  transform-origin: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.char {
+  display: inline-block;
+  font-size: var(--font-size);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  text-shadow: var(--glow);
+  -webkit-text-stroke: 0.02em rgba(0,0,0,0.06);
+  background: linear-gradient(90deg, #378fd6 0%, var(--primary) 35%, var(--accent) 70%, #001a40 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform-origin: center;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+}
+
+/* inactive by default */
+.word.inactive { opacity: 0; pointer-events: none; }
+
+@keyframes charIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotateX(18deg) translateZ(-30px) scale(0.98);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) rotateX(6deg) translateZ(6px) scale(1.02);
+    filter: blur(0.4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) translateZ(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes charOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) translateZ(0) scale(1);
+    filter: blur(0);
+  }
+  40% {
+    opacity: 0.8;
+    transform: translateY(-10px) rotateX(-6deg) translateZ(12px) scale(1.02);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) rotateX(-18deg) translateZ(30px) scale(0.98);
+    filter: blur(6px);
+  }
+}
+
+@keyframes seaWave {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-2px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(1.5px); }
+  100% { transform: translateY(0); }
+}
+
+.char {
+  animation-name: seaWave;
+  animation-duration: 2.8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-delay: calc(var(--i) * var(--letter-stagger));
+}
+
+.word.enter .char {
+  animation: charIn 0.72s cubic-bezier(.2,.9,.25,1) forwards;
+  animation-delay: calc(var(--i) * var(--letter-stagger));
+}
+
+.word.exit .char {
+  animation: charOut 0.68s cubic-bezier(.25,.9,.25,1) forwards;
+  animation-delay: calc((var(--len) - var(--i) - 1) * var(--letter-stagger));
+}
+
+#parallax-cta-container {
+    position: absolute;
+    top: 61%; /* Initial vertical position */
+    left: 50%;
+    margin-top: 30px;
+    transform: translateX(-50%); /* Starts centered */
+    z-index: 996; /* CRITICAL: Must be higher than #sea (995) to stay visible */
+}
+
+/* --- B. REFINED CTA STYLING (Golden Yellow Treasure) --- */
+.cta-primary {
+    display: block;
+    background-color: #FFC72C; /* Golden Yellow */
+    color: #001F2F; /* Very Dark Blue */
+    
+    padding: 5px 15px; 
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    border-radius: 50px; 
+    
+    /* Luminous Halo Shadow */
+    box-shadow: 0 0 25px rgba(255, 199, 44, 0.9), 0 0 50px rgba(255, 199, 44, 0.4);
+    transition: all 0.3s ease; 
+}
+
+.cta-primary:hover {
+    background-color: #E0B427; 
+    transform: translateY(-5px); 
+    box-shadow: 0 0 35px rgba(255, 199, 44, 1), 0 0 60px rgba(255, 199, 44, 0.6); 
+}
+
+
+
+/* Glass Effect */
+.glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-Left: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    padding: 1em;
+    margin-bottom: 2%;
+    
+    
+}
+
+/* Properties for middle section (below water) */
+.sec {
+    position: relative;
+    padding: 5% 20%;
+    padding-top: 30%;
+    padding-bottom: 30%;
+    z-index: 50;
+    overflow: hidden;
+    background:linear-gradient(180deg, rgb(28, 178, 224) , rgb(16, 133, 175));
+}
+
+/* Properties for text content */
+.sec h2 {
+    font-size: 2.5em;
+    font-family: 'Rancho', cursive;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgb(255, 217, 3);
+    font-variant: small-caps;
+    text-align: center;
+}
+
+.sec #name {
+    font-size: 1.5em;
+    font-family: 'Rancho', cursive;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.sec h3 {
+    font-size: 1.8em;
+    
+    margin:2%;
+}
+
+.sec h4 {
+    font-size: 1.2em;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.sec p {
+    margin: 10px 20px 20px;
+    font-size:1.2rem ;
+    color: #FFFFFF;
+    text-indent: 2em;
+    line-height: 1.7;
+    font-family: 'Poppins', sans-serif;
+}
+
+.sec ul {
+    margin: 0 5%;
+}
+
+.sec ul li {
+    margin: 2%;
+}
+
+/* Bubble style */
+  .bubbless {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    animation: rise 6s ease-in infinite;
+  }
+
+
+/* Make all fishes image as absolute.. To overlap with background */
+.fishes {
+    position: absolute;
+    opacity: 0.8;
+}
+
+/* Properties for each fish and sea bed*/
+
+#fish5 {
+    top:-17%; 
+    width:700px;
+}
+#skfish{
+    top:71%;
+    width:630px;
+}
+
+
+.undersea {
+    position: absolute;
+    opacity: 1;
+}
+
+#sea1 {
+    top: 30%;
+    left: 1%;
+    width: 10%;
+}
+
+#sea7 {
+    top: 5%;
+    right: 1%;
+    width: 10%;
+}
+
+#sea3 {
+    top: 40%;
+    left: 3%;
+    width: 12%;
+}
+
+#sea4 {
+    top: 40%;
+    right: 6%;
+    width: 12%;
+}
+
+#sea5 {
+    top: 55%;
+    left: 1%;
+    width: 10%;
+}
+
+#sea6 {
+    top: 45%;
+    left: 2%;
+    width: 7%;
+}
+
+/*#sea2 {
+    top: 37%;
+    right: 25%;
+    width: 10%;
+}*/
+
+#sea8 {
+    top:45%;
+    left: 7%;
+    width: 12%;
+   
+}
+
+.skill {
+    position: relative;
+    padding: 80px 20px;
+    padding-bottom: 10%;
+    min-height: 100vh;
+    z-index: 50;
+    overflow: hidden;
+    color:#cceeff;
+    background:linear-gradient(180deg, rgb(16, 133, 175) , rgb(14, 73, 141) );
+    overflow: hidden;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+}
+.bubbles{
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+.bubbles span{
+    position: absolute;
+    bottom: -80px;
+    display: block;
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: rise 50s infinite ease-in;
+}
+@keyframes rise {
+    0%{
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) scale(0.5);
+        opacity: 0;
+
+    }
+}
+
+.bubbles span:nth-child(1) { left: 10%; width: 12px; height:12px; animation-delay: 0s; animation-duration: 11s;}
+.bubbles span:nth-child(2) { left: 20%; width: 18px; height:18px; animation-delay: 2s; animation-duration: 13s;}
+.bubbles span:nth-child(3) { left: 35%; width: 10px; height:10px; animation-delay: 4s; animation-duration: 10s;}
+.bubbles span:nth-child(4) { left: 50%; width: 22px; height:22px; animation-delay: 1s; animation-duration: 15s;}
+.bubbles span:nth-child(5) { left: 65%; width: 15px; height:15px; animation-delay: 3s; animation-duration: 12s;}
+.bubbles span:nth-child(6) { left: 75%; width: 12px; height:12px; animation-delay: 5s; animation-duration: 10s;}
+.bubbles span:nth-child(7) { left: 85%; width: 16px; height:16px; animation-delay: 2.5s; animation-duration: 13s;}
+.bubbles span:nth-child(8) { left: 90%; width: 20px; height:20px; animation-delay: 4s; animation-duration: 14s;}
+.bubbles span:nth-child(9) { left: 45%; width: 14px; height:14px; animation-delay: 6s; animation-duration: 11s;}
+.bubbles span:nth-child(10) { left: 55%; width: 9px; height:9px; animation-delay: 8s; animation-duration: 9s;}
+.bubbles span:nth-child(11) { left: 5%; width: 10px; height:10px; animation-delay: 10s; animation-duration: 12s;}
+.bubbles span:nth-child(12) { left: 30%; width: 17px; height:17px; animation-delay: 12s; animation-duration: 14s;}
+.bubbles span:nth-child(13) { left: 70%; width: 11px; height:11px; animation-delay: 9s; animation-duration: 11s;}
+.bubbles span:nth-child(14) { left: 80%; width: 15px; height:15px; animation-delay: 11s; animation-duration: 13s;}
+.bubbles span:nth-child(15) { left: 95%; width: 13px; height:13px; animation-delay: 7s; animation-duration: 12s;}
+
+.skill h2 {
+    font-size: 3.5em;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgb(255, 217, 3);
+    font-family: 'Rancho', cursive;
+    
+    font-variant: small-caps;
+}
+.skill h3 {
+    font-size: 1.5em;
+    font-family: 'Rancho', cursive;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.pearls-container{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:10px ;
+    justify-items: center;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+    z-index: 1;
+}
+.pearl-shell{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    cursor: pointer;
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes float{
+    0%{ transform: translateY(0px);}
+    50%{transform: translateY(-15px);}
+    100%{transform: translateY(0px);}
+}
+.shell-img{
+    width: 220px;
+    height: auto;
+    transition: transform 0.7s ease, filter 0.6 ease;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5))
+            brightness(1.05)
+            saturate(1.1);
+}
+.skill-name{
+    margin-top: -44px;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #b3ecff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+.pearl-shell:hover .shell-img{
+    transform: scale(1.12) rotate(3deg);
+    filter: drop-shadow(0 0 10px rgba(173, 216, 230, 0.8))
+            brightness(1.4)
+            saturate(1.3);
+    animation: shimmer 1.5s ease-in-out infinite;
+
+}
+.pearl-shell:hover {
+    transform: translateY(-10px) scale(1.05);
+    filter: brightness(1.3);
+}
+.pearl-shell:hover .shell-img{
+    transform: scale(1.12) rotate(3deg);
+    filter: drop-shadow(0 0 25px rgba(173, 216, 230, 0.8))
+    brightness(1.4)
+    saturate(1.3);
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer{
+    0% {filter: brightness(1);}
+    50% {filter: brightness(1.5);}
+    100%{filter: brightness(1);}
+}
+.pearls-area{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.decskill1 {
+    position: absolute;
+    opacity: 0.9;
+    z-index: 0;
+    animation: wavePlant 6s ease-in-out infinite alternate;
+   pointer-events: none;
+    top:3%;
+    left: -10%;
+    width:450px;
+}
+.decskill2 {
+    position: absolute;
+    opacity: 0.9;
+    z-index: 0;
+    animation: wavePlant 6s ease-in-out infinite alternate;
+   pointer-events: none;
+    top:50%;
+    right: -9%;
+    width:450px;
+}
+
+.proj {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(to bottom,  rgb(14, 73, 141), #001a33);
+    overflow:hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    color: #fff;
+    text-align: center;
+    z-index: 2;
+}
+.proj h2{
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing:2px;
+    color: #ffd700;
+     font-size: 3.5em;
+    font-family: 'Rancho', cursive;
+    text-shadow: 0 0 15px rgb(255, 217, 3);
+    font-variant: small-caps;
+    
+}
+
+
+
+/*project cards--------------*/
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8rem;
+    position: relative;
+    z-index: 10;
+    margin-top: 5rem;
+    
+}
+
+.project-card {
+    position: relative;
+    width: clamp(280px, 40vw, 400px);
+    height: clamp(200px, 25vw, 200px);
+    border-radius: 15px;
+    overflow: hidden;
+     box-shadow: 0 8px 20px rgba(0, 150, 255, 0.6);
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: rgba(1, 26, 73, 0.85);
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-overlay {
+    transform: translateY(-10px);
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.1);
+}
+
+.project-overlay h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+
+
+.contact-section { 
+    position:relative;
+    padding-bottom: 0;
+    background: linear-gradient(to bottom, #001a33, #011638);
+    min-height: 90vh;
+    display:flex;
+    align-items:center;
+    justify-content :center;
+    overflow:hidden;
+
+}
+.jellyfish{
+    position:absolute;
+    height:150px;
+    opacity:0.7;
+    animation:float 8s infinite ease-in-out;
+    z-index:1;
+}
+.jellyfish-left{
+    left:5%;
+    top:20%;
+    animation-delay: 0s;
+}
+.jellyfish-right{
+    right: 5%;
+    bottom:30%;
+    animation-delay:2s;
+}
+@keyframes float {
+    0% ,100% {transform:translateY(0) rotate(2deg);}
+    50% {transform:translateY(-20px) rotate(-2deg);}
+}
+    
+.contact-form{
+    position:relative;
+    z-index:2;
+    background:rgba(0,40,80,0.85);
+    backdrop-filter:blur(10px);
+    border-radius: 20px;
+    padding: 20px 40px;
+    max-width: 400px;
+    width:100%;
+     box-shadow: 0 8px 20px rgba(0, 150, 255, 0.6);
+    border:1px solid rgba(0, 200, 255, 0.2);
+}
+.contact-form h2{
+    text-align:center;
+    margin-bottom:15px;
+    font-family: 'Rancho', cursive;
+    text-shadow: 0 0 15px rgb(0, 225, 255);
+    font-variant: small-caps;
+    font-size:2.5rem;
+    color:#70e0ff;
+    
+}
+.form-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+.form-group{
+    margin-bottom: 10px;
+}
+.form-group label{
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #8ae2ff;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 4px 10px;
+    background: rgba(0, 30, 60, 0.7);
+    border: 1px solid rgba(0, 150, 255, 0.4);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #00b4ff;
+    box-shadow: 0 0 10px rgba(0, 180, 255, 0.5);
+    background: rgba(0, 40, 80, 0.8);
+}
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #0088cc, #00b4ff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 150, 255, 0.6);
+}
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0, 247, 255);
+    background: linear-gradient(135deg, #099ff7, #00a0e0);
+}
+/*footer*/
+.footer-area{
+    position:absolute;
+    height: 500px;
+    padding: 40px 20px;
+    background: linear-gradient(to bottom, #011638, #002b4d);
+    overflow-x: hidden;
+}
+/* 🌊 Contact Card Floating Above Seabed */
+.contact-card {
+  position: relative;
+  z-index: 20; /* Between seabed and footer */
+  background:rgba(0,40,80,0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  padding: 25px 30px;
+  width: 90%;
+  max-width: 300px;
+  margin: 0 auto 100px auto; /* space before seabed */
+  text-align: center;
+   box-shadow: 0 8px 20px rgb(0, 174, 255);
+  animation: floaty 6s ease-in-out infinite;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease-out;
+}
+
+.contact-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating gentle motion */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+
+.contact-card h3 {
+    font-size:1.5rem;
+    color:#70e0ff;
+    text-shadow: 0 0 15px rgb(0, 225, 255);
+    font-family: 'Rancho', cursive;
+    font-variant: small-caps;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  word-break: break-word;
+  
+}
+
+.contact-links a i {
+  margin-right: 8px;
+  color: #70e0ff;
+  
+}
+
+.contact-links a:hover {
+  color: #70e0ff;
+   text-shadow: 0 0 15px rgb(0, 225, 255);
+}
+
+
+
+
+
+
+
+
+
+.bottom-bed {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 2;
+}
+.coral {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+    z-index: 3;
+}
+.coral-left {
+    left: 5%;
+    width:50px;
+}
+
+.coral-right {
+    right: 5%;
+    width:50px;
+}
+.fish {
+    position: absolute;
+    height: 50px;
+    animation: swim 25s linear infinite;
+    z-index: 4;
+}
+
+.fish-left {
+    top: 50%;
+    animation-delay: -5s;
+}
+
+.fish-right {
+    top: 69%;
+    animation-delay: -15s;
+    
+}
+
+@keyframes swim {
+    0% { left: -10%; }
+    100% { left: 110%; }
+}
+
+.copyright {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    border:5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    margin-left:400px;
+    margin-right:400px;
+    background: linear-gradient(180deg,rgb(0, 43, 77), rgb(1, 62, 112));
+    padding:1px 5px;
+    font-size: 0.9rem;
+    z-index: 5;
+}
+
+
+
+        
+
+      
+       
+
+        
+/* ------------ FULL RESPONSIVE DESIGN ------------- */
+
+/* Small devices - Mobiles */
+@media (max-width: 480px) {
+ 
+#header{
+    padding:0.1em 0.2em;
+}
+#header .logo{
+    font-size: 1.5em;
+    border-radius: 30px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    padding:0.4rem 1rem;
+}
+.menu-toggle{
+    font-size: 1.5rem;
+    padding:0.1rem 1.5rem;
+    
+}
+#header ul{
+    width:50%;
+}
+#header ul li {
+    margin:0.7rem 0;
+}
+#header ul li a {
+    padding:0.5rem 1rem;
+}
+
+ section {
+    height: 100dvh;
+    overflow: hidden;
+ }
+#sea {
+    height:320px;
+    position: relative;
+    object-fit: cover;
+    width: 100%;
+    top:115px;
+}
+ #fish5{
+    width:550px;
+    height:310px;
+    
+ }
+  #text {
+    font-size: 4.5rem;
+    top: 45%;
+    line-height: 2em;
+}
+:root {
+    --font-size:1.4rem;
+    
+}
+.role-wrap{
+    line-height: 1.3;
+}
+.role .word {
+    gap:0.02em;
+    
+}
+#parallax-cta-container {
+    top:57%;
+}
+.cta-primary{
+    padding:3px 15px;
+    font-size:0.55rem;
+    border-radius:50px;
+    display:inline-block;
+}
+ section img#sky{
+    object-fit: center;
+    height: 450px;
+    width:100%;
+    
+ }
+ section img#sun{
+    object-fit: cover;
+    height:380px;
+    width:380px;
+    left:-5%;
+
+    
+    
+ }
+
+ section img#cloud {
+        object-fit:fill;
+        height: 300px;
+        width: 400px;
+        top:10%;
+        left:-18%;
+        
+    }
+
+    section img#bird1 {
+        object-fit: contain;
+        height: 350px;
+        width: 380px;
+        
+    }
+
+    section img#bird2 {
+        object-fit: fill;
+        height: 350px;
+        width: 300px;
+        
+    }
+
+  
+
+
+  /* About */
+  .sec {
+    padding-bottom: 70%;
+    padding-left:3%;
+    padding-right: 3%;
+    padding-top:50%;
+    
+  }
+
+  .sec h2 {
+    font-size: 1.8rem;
+    margin-bottom:35px;
+
+  }
+
+  .glass p {
+    font-size: 0.9rem;
+    padding:0px 0px;
+    margin:5px 2px 4px 4px;
+  }
+  #sea1 {
+    top:24%;
+    width:15%;
+  }
+  #sea4{
+    top:550px;
+    width:90px;
+    height:50px;
+    left:0;
+  }
+  #sea7{
+    top:0;
+    width:15%;
+  }
+  #sea8{
+    top:199px;
+    width:70px;
+  }
+  #sea6{
+    left:0;
+  }
+  #skfish{
+    width:600px;
+    height:200px;
+  }
+  /* Skills */
+  .skill{
+    padding-bottom:15px;
+  }
+  .skill h2{
+    font-size: 2em ;
+  }
+  .skill h3{
+    font-size:1.3em;
+  }
+  .pearls-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shell-img {
+    width: 120px;
+  }
+
+  .skill-name {
+    font-size: 0.9rem;
+  }
+  .pearls-container{
+    max-width: 300px;
+  }
+  .decskill1{
+    width:200px;
+    left:-150px;
+    
+  }
+  .decskill2{
+    width:200px;
+    right:-130px;
+  }
+  
+
+  /* Projects */
+  .proj h2{
+    font-size:2em ;
+    margin-bottom:20px;
+    
+  }
+  .project-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+ 
+.project-container{
+    gap:4rem;
+    margin-top: 4rem;
+}
+  .project-card {
+    width: 95%;
+    height: 130px;
+  }
+  .project-overlay h3 {
+    font-size:0.9rem;
+  }
+
+  /* Contact */
+  .contact-form {
+    width: 90%;
+    padding: 20px;
+    
+  }
+
+  .contact-form h2 {
+    font-size: 1.8rem;
+  }
+
+
+
+  .contact-card {
+    width: 95%;
+    max-width: 270px;
+    padding: 15px;
+    margin-bottom: 130px;
+  }
+  .contact-links a {
+    font-size: 0.85rem;
+  }
+  .bottom-bed{
+    bottom: 25px;
+    height:30%;
+  }
+
+  /* Footer */
+  .copyright {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 0.6rem;
+    border-radius: 30px;
+    border:2px solid rgba(255, 255, 255, 0.932);
+    padding: 1px 10px;
+    width: auto;
+  }
+}
+
+/* Medium devices - Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    #parallax-cta-container{
+        top:55%;
+    }
+    
+    
+   
+
+    /* --- 2. About Section (.sec) --- */
+    
+    .sec {
+        /* Use a moderate percentage padding (Laptop is ~20%, Mobile is ~5%) */
+        padding-bottom:50%;
+        padding-left:9%;
+        padding-right:9%;
+        padding-top:50%;
+    }
+    .sec h2 {
+        font-size: 2.5rem;
+    }
+    .glass p{
+        line-height: 1.6;
+    }
+   
+    .fishes {
+        /* Adjust fixed fish to keep them visible but not overwhelming */
+        width: 150px; 
+    }
+    #sea4{
+        top:730px;
+        width:140px;
+        height:80px;
+        left:0;
+    }
+      #sea8{
+    top:369px;
+    width:80px;
+    left:17%;
+  }
+  #skfish{
+    width:600px;
+    height:300px
+  }
+
+    /* --- 3. Skills Section (.skill) --- */
+   .decskill1{
+    
+    left:-250px;
+   }  
+ .decskill2{
+    right:-250px;
+ }
+  
+    
+  
+    /* --- 4. Projects Section (.proj) --- */
+    
+    .project-container {
+        /* Use a two-column grid (intermediate between mobile's 1 and desktop's 2+), 
+           which is perfect for tablets. */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10rem ; /* Reduced gap from laptop's large value */
+        margin-top: 4rem;
+       
+    }
+    .project-card {
+        /* Ensure each card takes half the container width minus the gap */
+        width: 58%; 
+        
+    }
+  
+
+    /* --- 5. Contact Form and Footer --- */
+    .contact-section{
+        min-height: 100vh;
+    }
+    .jellyfish-left{
+        width:150px;
+        height:120px
+    }
+    .contact-form {
+        max-width: 40%;
+        padding:20px; 
+    }
+    .form-table td {
+        /* Ensure input fields maintain proper spacing */
+        padding: 5px;
+    }
+
+
+     .contact-card {
+    max-width: 300px;
+    padding: 20px;
+    margin-bottom: 120px;
+  }
+  .contact-card h3 {
+    font-size: 1.2rem;
+  }
+  .contact-links a {
+    font-size: 0.9rem;
+  }
+    .bottom-bed{
+        bottom:30px;
+
+    }
+    .copyright {
+        /* Balance the look with moderate margins */
+        margin-left: 100px;
+        margin-right: 100px;
+        font-size: 0.85rem;
+        padding: 3px 20px;
+    }
+}
+
+
+/* Large devices - Laptop/Desktop */
+@media (min-width: 1024px) {
+  section {
+    height: 100vh;
+  }
+  
+}
