@@ -152,7 +152,8 @@ section {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #b8e5f3;
+    background: linear-gradient(to top, rgb(126, 213, 235) ,rgb(84, 210, 248));
+     overflow: hidden;
 }
 
 /* To blend section color with water color */
@@ -163,9 +164,18 @@ section::before {
     left: 0;
     width: 100%;
     height: 100px;
-    background: linear-gradient(to top, #25b1db, transparent);
-    
-    z-index: 10;
+     background: linear-gradient(to top, rgb(28,211,224), transparent);
+    z-index: 2;
+}
+#section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(100, 202, 233, 0.055), rgb(28, 178, 224));
+  z-index: 6;
 }
 
 /* Make all images absolute and cover whole screen */
@@ -354,9 +364,15 @@ section #text {
     transform: translateY(-5px); 
     box-shadow: 0 0 35px rgba(255, 199, 44, 1), 0 0 60px rgba(255, 199, 44, 0.6); 
 }
-
-
-
+#sea {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+}
 /* Glass Effect */
 .glass {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
@@ -684,7 +700,7 @@ section #text {
 
 .proj {
     position: relative;
-    min-height: 100vh;
+    min-height: 70vh;
     background: linear-gradient(to bottom,  rgb(14, 73, 141), #001a33);
     overflow:hidden;
     display: flex;
@@ -951,13 +967,6 @@ section #text {
 }
 
 
-
-
-
-
-
-
-
 .bottom-bed {
     position: absolute;
     bottom: 0;
@@ -1020,22 +1029,18 @@ section #text {
     font-size: 0.9rem;
     z-index: 5;
 }
-
-
-
-        
-
-      
-       
-
-        
+     
 /* ------------ FULL RESPONSIVE DESIGN ------------- */
-
+@media (max-width:600px) { 
+  html, body {
+  background-color: rgb(120, 196, 219); /* or same as your sea color */
+}
+}
 /* Small devices - Mobiles */
 @media (max-width: 480px) {
  
 #header{
-    padding:0.1em 0.2em;
+    padding:0.4em 0.4em;
 }
 #header .logo{
     font-size: 1.5em;
@@ -1058,7 +1063,7 @@ section #text {
     padding:0.5rem 1rem;
 }
 
- section {
+ /*section {
     height: 100dvh;
     overflow: hidden;
  }
@@ -1068,10 +1073,10 @@ section #text {
     object-fit: cover;
     width: 100%;
     top:115px;
-}
+}*/
  #fish5{
-    width:550px;
-    height:310px;
+    width:580px;
+    height:350px;
     
  }
   #text {
@@ -1120,7 +1125,7 @@ section #text {
         height: 300px;
         width: 400px;
         top:10%;
-        left:-18%;
+        left:-9%;
         
     }
 
@@ -1147,7 +1152,7 @@ section #text {
     padding-left:3%;
     padding-right: 3%;
     padding-top:50%;
-    
+    background: linear-gradient(180deg, rgb(28, 178, 224 ) , rgb(16, 133, 175) );
   }
 
   .sec h2 {
@@ -1290,9 +1295,38 @@ section #text {
     #parallax-cta-container{
         top:55%;
     }
-    
-    
-   
+  section img#sky{
+    object-fit: center;
+    height: 450px;
+    width:100%;    
+ }
+ section img#sun{
+    object-fit: cover;
+    height:600px;
+    width:600px;
+    left:-4%; 
+ }
+ section img#cloud {
+        object-fit:fill;
+        height: 500px;
+        width: 600px;
+        top:10%;
+        left:18%;       
+    }
+
+    section img#bird1 {
+        object-fit: contain;
+        height: 450px;
+        width: 530px;
+        
+    }
+
+    section img#bird2 {
+        object-fit: fill;
+        height: 600px;
+        width: 500px;
+        
+    }
 
     /* --- 2. About Section (.sec) --- */
     
@@ -1310,10 +1344,10 @@ section #text {
         line-height: 1.6;
     }
    
-    .fishes {
-        /* Adjust fixed fish to keep them visible but not overwhelming */
+    /*.fishes {
+         Adjust fixed fish to keep them visible but not overwhelming 
         width: 150px; 
-    }
+    }*/
     #sea4{
         top:730px;
         width:140px;
@@ -1327,7 +1361,7 @@ section #text {
   }
   #skfish{
     width:600px;
-    height:300px
+    height:300px;
   }
 
     /* --- 3. Skills Section (.skill) --- */
@@ -1344,38 +1378,33 @@ section #text {
     /* --- 4. Projects Section (.proj) --- */
     
     .project-container {
-        /* Use a two-column grid (intermediate between mobile's 1 and desktop's 2+), 
-           which is perfect for tablets. */
-        grid-template-columns: repeat(2, 1fr); 
         gap: 10rem ; /* Reduced gap from laptop's large value */
         margin-top: 4rem;
        
     }
     .project-card {
         /* Ensure each card takes half the container width minus the gap */
-        width: 58%; 
-        
+        width: 58%;       
     }
   
 
     /* --- 5. Contact Form and Footer --- */
-    .contact-section{
-        min-height: 100vh;
+    .contact-form{
+      width:50%;
+      padding:20px;
+    }
+    .contact-form h2{
+      font-size: 1.8rem;
     }
     .jellyfish-left{
-        width:150px;
-        height:120px
+        width:100px;
+        height:90px;
     }
     .contact-form {
-        max-width: 40%;
-        padding:20px; 
+       max-width: 300px;
+    padding: 20px;
+    margin-bottom: 120px;
     }
-    .form-table td {
-        /* Ensure input fields maintain proper spacing */
-        padding: 5px;
-    }
-
-
      .contact-card {
     max-width: 300px;
     padding: 20px;
@@ -1399,12 +1428,24 @@ section #text {
         padding: 3px 20px;
     }
 }
-
+@media (min-width:768px) and (max-width:1024px){
+  .copyright{
+    margin-left: 100px;
+    margin-right: 100px;
+    font-size:0.85rem;
+    padding:3px 20px;
+  }
+}
 
 /* Large devices - Laptop/Desktop */
 @media (min-width: 1024px) {
   section {
     height: 100vh;
   }
-  
+  .copyright{
+    margin-left: 100px;
+    margin-right: 100px;
+    font-size:0.85rem;
+    padding:3px 20px;
+  }
 }
